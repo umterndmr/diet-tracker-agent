@@ -88,10 +88,16 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 # Render'ın uygulamayı ayakta tutması için küçük HTTP sunucusu
 class HealthHandler(BaseHTTPRequestHandler):
+    class HealthHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b"Bot ayakta!")
+
+    def do_HEAD(self):
+        self.send_response(200)
+        self.end_headers()
+
 
 
 def run_health_server():
@@ -104,12 +110,17 @@ def main():
     # Uyuma önleyici web sunucusunu arka planda başlat
     threading.Thread(target=run_health_server, daemon=True).start()
 
+    # Python 3.14 uyumluluğu için event loop'u açıkça oluştur
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+
     app = ApplicationBuilder().token(TELEGRAM_BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
 
     print("🤖 Telegram Diyet Botu çalışıyor... (Durdurmak için Ctrl+C)")
     app.run_polling()
+
 
 
 if __name__ == "__main__":
