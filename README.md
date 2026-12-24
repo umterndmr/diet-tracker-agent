@@ -57,3 +57,27 @@ Uygulamayı yerel Python veya sanal ortam kurulumu yapmadan Docker üzerinde ça
 > # PowerShell
 > docker run -it --rm -e PYTHONUNBUFFERED=1 -v "${PWD}:/app" diyet-ajani
 > ```
+
+
+## 🤖 Telegram Bot Entegrasyonu (7/24 Bulut Çalıştırma)
+
+Proje, bilgisayar kapalıyken bile telefondan erişilebilmesi için Telegram botu olarak **Render.com** üzerinde 7/24 çalışacak şekilde yapılandırılmıştır.
+
+### Özellikler
+- **Telegram Bot (`telegram_bot.py`):** Google Gemini (`gemini-3.5-flash-lite`) ve SQLite (`database.py`) araçlarını (`log_meal`, `log_weight`, `get_summary`) kullanarak kullanıcı mesajlarına yanıt verir.
+- **Kişiye Özel Oturum:** Her Telegram kullanıcısı (`user_id`) için ayrı bir sohbet oturumu tutulur.
+- **Hata Toleransı:** Sunucu yoğunluğu (`503 / UNAVAILABLE`) durumunda artan bekleme süreleriyle (2, 4, 8, 16, 32 sn) otomatik yeniden deneme yapar.
+- **Uyuma Önleyici (Keep-Alive):** Render'ın ücretsiz servislerinin 15 dakika sonra uykuya geçmesini önlemek için arka planda hafif bir HTTP sunucusu (`GET` ve `HEAD` destekli) çalışır.
+
+### Ortam Değişkenleri (Environment Variables)
+Local'de `.env` dosyasında, Render'da ise **Environment** sekmesinde tanımlanmalıdır:
+- `GEMINI_API_KEY`: Google Gemini API anahtarı
+- `TELEGRAM_BOT_TOKEN`: `@BotFather` üzerinden alınan Telegram bot token'ı
+
+### Kurulum ve Çalıştırma
+```bash
+pip install -r requirements.txt
+python telegram_bot.py
+
+---
+
