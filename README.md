@@ -33,3 +33,15 @@ VS Code terminalinde (`(venv)` açıkken) şu komutu çalıştır; projende kull
 
 ```bash
 pip freeze > requirements.txt
+
+## Docker ile Çalıştırma
+
+Uygulamayı yerel Python veya sanal ortam kurulumu yapmadan Docker üzerinde çalıştırmak için:
+
+### 1. İmajı Oluşturma
+```bash
+docker build -t diyet-ajani .
+
+docker run -it --rm -e PYTHONUNBUFFERED=1 diyet-ajani
+
+#Not: Verilerin container kapandıktan sonra da kalıcı olmasını isterseniz, bulunduğunuz klasörü container'a bağlayarak çalıştırabilirsiniz:
