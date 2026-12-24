@@ -88,7 +88,6 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 # Render'ın uygulamayı ayakta tutması için küçük HTTP sunucusu
 class HealthHandler(BaseHTTPRequestHandler):
-    class HealthHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
